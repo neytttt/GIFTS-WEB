@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>A Special Delivery for Ava ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Purple-tinted background music video: seasons.mp4 -->
+  <div class="bg-video-wrap" id="bgVideoWrap" aria-hidden="true">
+    <video id="bgVideo" src="seasons.mp4" loop playsinline preload="auto"></video>
+    <div class="bg-video-tint"></div>
+  </div>
+
+  <!-- Floating pixel stars background -->
+  <div class="bg-sparkles" aria-hidden="true" id="bgSparkles"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <!-- Cute Retro Window / Handheld Tamagotchi Wrapper -->
+    <section
+      class="tamagotchi-shell is-sleeping"
+      id="tamagotchiShell"
+      aria-label="Ava's purple thank-you pocket device"
+    >
+      <!-- Top Window Title Bar -->
+      <header class="window-bar">
+        <div class="window-title">
+          <span class="mini-pixel-icon" aria-hidden="true">★</span>
+          <span>FOR_AVA.EXE</span>
+        </div>
+        <div class="window-controls">
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="themeToggle"
+            aria-label="Switch between Lavender Day and Galaxy Night theme"
+            title="Theme: Lavender Day"
+          >
+            ☾
+          </button>
+          <button
+            type="button"
+            class="ctrl-btn sound-toggle"
+            id="soundToggle"
+            aria-label="Toggle music and retro sound effects"
+            title="Sound & Music: ON"
+          >
+            ♪
+          </button>
+          <span class="ctrl-dot" aria-hidden="true"></span>
+        </div>
+      </header>
+
+      <!-- Tiny Secret Easter Egg Trigger (tucked quietly in the shell charm) -->
+      <button
+        type="button"
+        class="secret-star-btn"
+        id="secretEggBtn"
+        aria-label="Tiny twinkling star"
+        title="✦"
+      >
+        ✦
+      </button>
+
+      <!-- LCD Pixel Screen -->
+      <div class="lcd-bezel">
+        <div class="lcd-screen">
+          <!-- Sleeping / Power-On Boot Screen -->
+          <div class="boot-screen" id="bootScreen">
+            <div class="boot-moon" aria-hidden="true">☾ ✦ ★</div>
+            <div class="boot-title">FOR AVA</div>
+            <div class="boot-sub">TAP TO POWER ON</div>
+            <button type="button" class="pixel-btn primary boot-start-btn" id="startPowerBtn">
+              ▶ PRESS START
+            </button>
+          </div>
+
+          <!-- Screen Top HUD -->
+          <div class="hud-row">
+            <span class="hud-badge">FOR AVA ★</span>
+            <span class="hud-music" id="musicBadge" hidden>♪ seasons</span>
+            <span class="hud-hearts" id="hudStatus" aria-live="polite">HAPPY</span>
+          </div>
+
+          <!-- Main View: Pocket Pet + Delivery -->
+          <div class="pet-stage" id="petStage">
+            <div class="speech-bubble" id="speechBubble">
+              A special delivery for Ava!
+            </div>
+
+            <!-- Crisp SVG Pixel Bunny/Cat Buddy holding a letter -->
+            <button
+              type="button"
+              class="pixel-pet-btn"
+              id="pixelPetBtn"
+              aria-label="Tap the little purple pocket buddy"
+            >
+              <svg
+                class="pixel-pet"
+                viewBox="0 0 24 24"
+                shape-rendering="crispEdges"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Soft shadow -->
+                <rect x="6" y="21" width="12" height="2" fill="#C9B2F2" />
+
+                <!-- Ears -->
+                <rect x="6" y="3" width="3" height="5" fill="#9E76E5" />
+                <rect x="7" y="4" width="1" height="3" fill="#F2D7FF" />
+                <rect x="15" y="3" width="3" height="5" fill="#9E76E5" />
+                <rect x="16" y="4" width="1" height="3" fill="#F2D7FF" />
+
+                <!-- Head outline & body (lilac) -->
+                <rect x="6" y="7" width="12" height="1" fill="#5E3A87" />
+                <rect x="5" y="8" width="1" height="7" fill="#5E3A87" />
+                <rect x="18" y="8" width="1" height="7" fill="#5E3A87" />
+                <rect x="6" y="8" width="12" height="7" fill="#D4B8FF" />
+
+                <!-- Normal Cute Eyes -->
+                <g class="pet-eyes-normal">
+                  <rect class="pet-eye" x="8" y="10" width="2" height="2" fill="#3C2159" />
+                  <rect class="pet-eye" x="14" y="10" width="2" height="2" fill="#3C2159" />
+                  <rect class="pet-eye-shine" x="8" y="10" width="1" height="1" fill="#FFFFFF" />
+                  <rect class="pet-eye-shine" x="14" y="10" width="1" height="1" fill="#FFFFFF" />
+                </g>
+
+                <!-- Happy ^ ^ Eyes (shown when excited/treated) -->
+                <g class="pet-eyes-happy">
+                  <rect x="8" y="10" width="2" height="1" fill="#3C2159" />
+                  <rect x="7" y="11" width="1" height="1" fill="#3C2159" />
+                  <rect x="10" y="11" width="1" height="1" fill="#3C2159" />
+                  <rect x="14" y="10" width="2" height="1" fill="#3C2159" />
+                  <rect x="13" y="11" width="1" height="1" fill="#3C2159" />
+                  <rect x="16" y="11" width="1" height="1" fill="#3C2159" />
+                </g>
+
+                <!-- Rosy lavender cheeks -->
+                <rect x="7" y="12" width="2" height="1" fill="#F3A6E8" />
+                <rect x="15" y="12" width="2" height="1" fill="#F3A6E8" />
+
+                <!-- Tiny smile -->
+                <rect x="11" y="12" width="2" height="1" fill="#5E3A87" />
+
+                <!-- Body -->
+                <rect x="6" y="15" width="12" height="5" fill="#C49FFF" />
+                <rect x="5" y="15" width="1" height="4" fill="#5E3A87" />
+                <rect x="18" y="15" width="1" height="4" fill="#5E3A87" />
+                <rect x="6" y="20" width="12" height="1" fill="#5E3A87" />
+
+                <!-- Paws & tiny feet -->
+                <rect x="7" y="19" width="3" height="2" fill="#9E76E5" />
+                <rect x="14" y="19" width="3" height="2" fill="#9E76E5" />
+
+                <!-- Little envelope held in front -->
+                <rect x="9" y="15" width="6" height="4" fill="#FFF8FF" />
+                <rect x="9" y="15" width="6" height="1" fill="#8B5CF6" />
+                <rect x="10" y="16" width="1" height="1" fill="#8B5CF6" />
+                <rect x="13" y="16" width="1" height="1" fill="#8B5CF6" />
+                <rect x="11" y="17" width="2" height="1" fill="#A855F7" />
+
+                <!-- Pixel Taro Boba Cup (shown when fed treat!) -->
+                <g class="pet-boba" id="petBoba">
+                  <rect x="20" y="11" width="1" height="3" fill="#5E3A87" />
+                  <rect x="19" y="14" width="4" height="1" fill="#8B5CF6" />
+                  <rect x="19" y="15" width="4" height="5" fill="#E9D5FF" />
+                  <rect x="19" y="18" width="4" height="2" fill="#B794F4" />
+                  <rect x="20" y="19" width="1" height="1" fill="#3C2159" />
+                  <rect x="22" y="19" width="1" height="1" fill="#3C2159" />
+                </g>
+              </svg>
+            </button>
+
+            <div class="pet-hint">tap buddy, try galaxy mode (☾), or open letter!</div>
+          </div>
+
+          <!-- Gratitude Meter -->
+          <div class="meter-box">
+            <div class="meter-label-row">
+              <span>THANK-YOU METER</span>
+              <span id="meterPercent">25%</span>
+            </div>
+            <div
+              class="meter-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="25"
+              id="meterTrack"
+            >
+              <div class="meter-fill" id="meterFill" style="width: 25%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Handheld Action Buttons -->
+      <div class="action-buttons">
+        <button type="button" class="pixel-btn primary" id="openLetterBtn">
+          ✉ OPEN LETTER
+        </button>
+        <button type="button" class="pixel-btn secondary" id="gachaBtn">
+          🔮 GACHA
+        </button>
+        <button type="button" class="pixel-btn secondary" id="bobaBtn">
+          🧋 TARO BOBA
+        </button>
+        <button type="button" class="pixel-btn secondary" id="cheerBtn">
+          ★ SPARKLES
+        </button>
+        <button type="button" class="pixel-btn accent" id="acceptThanksBtn">
+          ♥ ACCEPT THANKS
+        </button>
+        <button type="button" class="pixel-btn primary" id="openReplyBtn">
+          💌 REPLY
+        </button>
+      </div>
+
+      <!-- Cute device footer stamp -->
+      <footer class="device-footer">
+        <span>PURPLE EDITION • POCKET THANK-YOU FOR AVA</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Thank-You Letter Modal -->
+  <div class="modal-backdrop" id="letterModal" hidden>
+    <div class="pixel-modal" role="dialog" aria-modal="true" aria-labelledby="letterHeading">
+      <div class="modal-bar">
+        <span id="letterHeading">✉ DELIVERY_FOR_AVA.TXT</span>
+        <button type="button" class="close-x" id="closeLetterBtn" aria-label="Close letter">✕</button>
+      </div>
+      <div class="modal-body" id="letterBody">
+        <div class="stat-pills">
+          <span class="pill">Great Convos</span>
+          <span class="pill">100% Good Vibes</span>
+          <span class="pill">Zero Boring Days</span>
+        </div>
+
+        <p class="letter-greeting">hey ava,</p>
+
+        <p
+          class="letter-text typed-line"
+          data-full="since it's almost christmas na, i just want to take a moment to appreciate you. i know ilang weeks pa lang tayong nag-uusap, pero honestly, i’m genuinely grateful na nakilala kita. it’s amazing how someone can come into your life unexpectedly and make your ordinary days feel a little more special."
+        ></p>
+        <p
+          class="letter-text typed-line"
+          data-full="thank you for your time, your effort, our conversations, and for simply being yourself. hindi ko pa man alam lahat about you, i’m really happy na nag-cross yung paths natin. sometimes, God gives us unexpected people at unexpected times, and i feel like meeting you is one of those little blessings na i’m truly thankful for."
+        ></p>
+        <p
+          class="letter-text typed-line"
+          data-full="i pray na patuloy kang i-guide, protect, at i-bless ni God with happiness, peace, and everything your heart deserves. i hope this christmas brings you so much joy and warmth, and i’m looking forward to knowing you more and making more memories with you."
+        ></p>
+        <p
+          class="letter-text typed-line"
+          data-full="a few weeks might not seem that long, pero i’m really glad na naging part ka ng year ko. thank you for being one of my unexpected blessings, ate ava!!"
+        ></p>
+
+        <div class="verse-box">
+          <p class="verse-quote">
+            “The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord turn his face toward you and give you peace.”
+          </p>
+          <span class="verse-ref">— Numbers 6:24–26</span>
+        </div>
+
+        <p class="letter-signoff">— SEAN ✨</p>
+
+        <div class="modal-actions modal-actions-stack">
+          <button type="button" class="pixel-btn accent" id="modalAcceptBtn">
+            ★ ACCEPT THANKS (100%)
+          </button>
+          <button type="button" class="pixel-btn secondary" id="letterReplyBtn">
+            💌 WRITE A REPLY
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Purple Compliment Gacha Modal -->
+  <div class="modal-backdrop" id="gachaModal" hidden>
+    <div class="pixel-modal gacha-modal" role="dialog" aria-modal="true" aria-labelledby="gachaHeading">
+      <div class="modal-bar">
+        <span id="gachaHeading">🔮 PURPLE_GACHA.CAP</span>
+        <button type="button" class="close-x" id="closeGachaBtn" aria-label="Close gacha">✕</button>
+      </div>
+      <div class="modal-body gacha-body">
+        <div class="gacha-capsule" id="gachaCapsule" aria-hidden="true">
+          <svg viewBox="0 0 24 24" shape-rendering="crispEdges" class="gacha-svg">
+            <rect x="7" y="4" width="10" height="2" fill="#55317F" />
+            <rect x="5" y="6" width="2" height="6" fill="#55317F" />
+            <rect x="17" y="6" width="2" height="6" fill="#55317F" />
+            <rect x="7" y="6" width="10" height="6" fill="#B88CFF" />
+            <rect x="8" y="7" width="3" height="2" fill="#F3E8FF" />
+            <rect x="5" y="11" width="14" height="2" fill="#55317F" />
+            <rect x="5" y="13" width="2" height="5" fill="#55317F" />
+            <rect x="17" y="13" width="2" height="5" fill="#55317F" />
+            <rect x="7" y="13" width="10" height="5" fill="#F7EEFF" />
+            <rect x="7" y="18" width="10" height="2" fill="#55317F" />
+            <rect x="11" y="11" width="2" height="2" fill="#FDE7FF" />
+          </svg>
+        </div>
+        <span class="gacha-rarity" id="gachaRarity">★ CAPSULE #01</span>
+        <p class="gacha-fortune" id="gachaFortune">
+          Top-tier chat partner detected!
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="pixel-btn primary" id="pullAgainBtn">
+            🔮 PULL ANOTHER
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reply Back Modal (Formspree + Saved View) -->
+  <div class="modal-backdrop" id="replyModal" hidden>
+    <div class="pixel-modal reply-modal" role="dialog" aria-modal="true" aria-labelledby="replyHeading">
+      <div class="modal-bar">
+        <span id="replyHeading">💌 SEND_A_REPLY.MSG</span>
+        <button type="button" class="close-x" id="closeReplyBtn" aria-label="Close reply box">✕</button>
+      </div>
+      <div class="modal-body">
+        <form
+          id="replyForm"
+          name="ava-reply"
+          class="reply-form"
+          method="POST"
+          data-netlify="true"
+        >
+          <input type="hidden" name="form-name" value="ava-reply" />
+          <label class="reply-label" for="replyName">FROM</label>
+          <input
+            type="text"
+            id="replyName"
+            name="name"
+            class="reply-input"
+            value=""
+            maxlength="40"
+          />
+
+          <label class="reply-label" for="replyMessage">YOUR MESSAGE</label>
+          <textarea
+            id="replyMessage"
+            name="message"
+            class="reply-textarea"
+            rows="4"
+            maxlength="600"
+            required
+          ></textarea>
+
+          <p class="reply-status" id="replyStatus" aria-live="polite" hidden></p>
+
+          <div class="modal-actions">
+            <button type="submit" class="pixel-btn accent" id="sendReplyBtn">
+              💌 SEND &amp; SAVE REPLY
+            </button>
+          </div>
+        </form>
+
+        <div class="saved-reply-box" id="savedReplyBox" hidden>
+          <span class="saved-reply-badge">★ REPLY SENT &amp; SAVED</span>
+          <p class="saved-reply-text" id="savedReplyText"></p>
+          <button type="button" class="pixel-btn secondary" id="writeAnotherBtn">
+            ✎ SEND ANOTHER NOTE
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiny Secret Easter Egg Modal -->
+  <div class="modal-backdrop" id="secretModal" hidden>
+    <div class="pixel-modal secret-modal" role="dialog" aria-modal="true" aria-labelledby="secretHeading">
+      <div class="modal-bar secret-bar">
+        <span id="secretHeading">✦ TINY_SECRET.LOG</span>
+        <button type="button" class="close-x" id="closeSecretBtn" aria-label="Close secret note">✕</button>
+      </div>
+      <div class="modal-body secret-body">
+        <p class="secret-tag">[unlocked the hidden purple star]</p>
+        <p class="secret-text">
+          psst... okay, tiny secret:
+        </p>
+        <p class="secret-text">
+          i actually look forward to your messages a little more than i probably let on. talking to you has quietly become my favorite part of the day.
+        </p>
+        <p class="secret-text muted">
+          (pretending i didn't hide this here 👾💜)
+        </p>
+        <div class="secret-actions">
+          <button type="button" class="pixel-btn secret-keep-btn" id="secretKeepBtn">
+            🤫 KEEP SECRET SAFE
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
